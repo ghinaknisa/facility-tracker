@@ -38,19 +38,6 @@ postman/                  API validation collection, environment and guide
 .github/workflows/ci.yml  CI pipeline
 ```
 
-## Password reset (email link)
-Supabase must know where to send users back. In Supabase: Authentication -> URL Configuration:
-- **Site URL:** your Vercel URL (for example `https://facility-tracker-final.vercel.app`)
-- **Redirect URLs:** add `http://localhost:3000/**` (and any local address you use) and `https://your-app.vercel.app/**`
-
-The default Supabase email sender is limited to a few emails per hour, which is enough for a class demo.
-
-## Deploy to Vercel (free)
-1. Push this repo to GitHub.
-2. Go to https://vercel.com -> Add New -> Project -> import the repo.
-3. Framework preset: **Other**. Leave build command and output directory empty. Click Deploy.
-4. Copy the live URL into the *Live Application Link* file. In Supabase, add the URL under Authentication -> URL Configuration -> Site URL.
-
 ## Tests and CI
 ```bash
 npm run lint
