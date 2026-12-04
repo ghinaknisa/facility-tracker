@@ -38,21 +38,9 @@ postman/                  API validation collection, environment and guide
 .github/workflows/ci.yml  CI pipeline
 ```
 
-## Setup (about 10 minutes)
-> The project `facility-service-request` is already created and `supabase/schema.sql` is already applied; `js/config.js` points to it. Follow these steps only to rebuild the backend from scratch.
-
-1. **Create a free Supabase project** at https://supabase.com (Region: closest to you).
-2. **Create the database:** Dashboard -> SQL Editor -> New query -> paste all of `supabase/schema.sql` -> Run. Run it once on a fresh project.
-3. **Turn off email confirmation** (easiest for a class demo): Authentication -> Providers -> Email -> disable "Confirm email". If you keep it on, new users must confirm by email before logging in.
-4. **Connect the app:** Project Settings -> API. Copy the *Project URL* and the *anon public* key into `js/config.js`. The anon key is public by design.
-5. **Run locally:** open `index.html` in a browser, or run `npx serve .`
-6. **Create the first admin:** register an account in the app, then in the SQL Editor run
-   `update public.profiles set role = 'admin' where email = 'your-email@example.com';`
-   Log in again. In the app, open **Admin -> Users** to promote other users to *technician* (or *admin*).
-
 ## Password reset (email link)
 Supabase must know where to send users back. In Supabase: Authentication -> URL Configuration:
-- **Site URL:** your Vercel URL (for example `https://your-app.vercel.app`)
+- **Site URL:** your Vercel URL (for example `https://facility-tracker-final.vercel.app`)
 - **Redirect URLs:** add `http://localhost:3000/**` (and any local address you use) and `https://your-app.vercel.app/**`
 
 The default Supabase email sender is limited to a few emails per hour, which is enough for a class demo.
